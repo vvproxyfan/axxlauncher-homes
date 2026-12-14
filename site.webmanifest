@@ -1,0 +1,10 @@
+{
+  "name": "Axx Homes",
+  "short_name": "Axx Homes",
+  "description": "A public gallery of coded home screens for AxxLauncher.",
+  "start_url": "/axxlauncher-homes/",
+  "display": "standalone",
+  "background_color": "#080d09",
+  "theme_color": "#080d09",
+  "icons": []
+}

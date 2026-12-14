@@ -1,0 +1,26 @@
+{
+  "homes": [
+    {
+      "slug": "ledger",
+      "title": "Ledger",
+      "author": "Axx",
+      "description": "A tactile hardware-wallet home screen with an OLED app grid, a swinging cover, and six apps that feel like physical keys.",
+      "tags": ["Device", "Monochrome", "Tactile"],
+      "preview": "homes/ledger/preview.png",
+      "download": "homes/ledger/index.html",
+      "accent": "#d9b66d",
+      "featured": true
+    },
+    {
+      "slug": "starter",
+      "title": "Axx Starter",
+      "author": "Axx",
+      "description": "The quiet default: oversized type, four apps, a transparent wallpaper, and gestures that stay out of the way.",
+      "tags": ["Minimal", "Type", "Starter"],
+      "preview": "homes/starter/preview.png",
+      "download": "homes/starter/index.html",
+      "accent": "#b9ff7a",
+      "featured": false
+    }
+  ]
+}

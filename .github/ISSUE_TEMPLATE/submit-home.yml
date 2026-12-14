@@ -1,0 +1,68 @@
+name: Submit a coded home
+description: Share a coded home screen for AxxLauncher
+title: "[Home] "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing. Paste the full HTML below. A maintainer will review it and move it onto the shelf.
+  - type: input
+    id: home_title
+    attributes:
+      label: Home name
+      placeholder: Ledger
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Your name or handle
+      placeholder: @yourname
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Short description
+      description: One or two sentences about the idea and what makes it useful.
+      placeholder: A tactile hardware-wallet home screen with an OLED app grid.
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      description: Comma-separated. Examples: Minimal, Type, Device, Monochrome, Playful.
+      placeholder: Device, Monochrome, Tactile
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: The HTML file
+      description: Paste the full contents of your index.html. It must be self-contained and make no network requests.
+      render: html
+    validations:
+      required: true
+  - type: input
+    id: preview
+    attributes:
+      label: Screenshot link
+      description: Optional. A direct image link or an attachment you add after opening the issue.
+      placeholder: https://...
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: This is a single self-contained HTML file.
+          required: true
+        - label: It makes no network requests and uses no remote assets.
+          required: true
+        - label: It keeps a way to open apps and settings.
+          required: true
+        - label: I made this or have permission to share it.
+          required: true
