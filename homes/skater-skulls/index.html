@@ -20,13 +20,7 @@
   #date { margin-top:1.4vh; font:500 3.6vw/1 system-ui; letter-spacing:.22em; text-transform:uppercase; color:var(--gray); }
   #bat { position:fixed; right:28px; top:calc(9vh + 2px); font:600 3.2vw/1 system-ui; color:var(--gray); letter-spacing:.1em; pointer-events:none; }
   #bat b { color:var(--red); font-weight:700; }
-  #dock { position:fixed; left:0; right:0; bottom:0; padding:0 20px 5vh; display:flex; justify-content:space-between; align-items:center; gap:10px; }
-  #dock button { flex:1; min-width:0; height:54px; background:rgba(255,255,255,.06); color:var(--light);
-    border:1px solid rgba(255,255,255,.12); border-radius:27px; font:500 13px system-ui; padding:0 10px;
-    overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  #dock button:active { background:var(--red); border-color:var(--red); color:#000; }
-  #dock #all { flex:0 0 54px; padding:0; background:var(--red); border-color:var(--red); color:#000; font:700 20px system-ui; }
-  #hint { position:fixed; left:0; right:0; bottom:calc(5vh + 66px); text-align:center; font:500 10px system-ui;
+  #hint { position:fixed; left:0; right:0; bottom:5vh; text-align:center; font:500 10px system-ui;
     letter-spacing:.3em; text-transform:uppercase; color:var(--gray); opacity:.7; pointer-events:none; }
   #err { position:fixed; left:0; right:0; top:50%; text-align:center; color:var(--red); font:500 14px system-ui; display:none; padding:0 30px; }
 </style>
@@ -38,7 +32,6 @@
 <div id="bat"></div>
 <div id="hint">drag to rotate · swipe up for apps</div>
 <div id="err"></div>
-<div id="dock"></div>
 
 
 <script id="config" type="application/json">
@@ -47,8 +40,7 @@
   "modelScale": 0.62,
   "baseAngle": 0.55,
   "swayAmount": 0.4,
-  "swaySpeed": 0.0006,
-  "pinned": ["Phone", "Messages", "Camera", "Chrome"]
+  "swaySpeed": 0.0006
 }
 </script>
 
@@ -70,27 +62,6 @@ function tick(s) {
 }
 if (hasAxx) Axx.watch(tick, 1000);
 else tick({ time: '14:32', date: 'Fri, 18 Dec', battery: 78 });
-
-/* ---------- dock ---------- */
-const dock = $('dock');
-let apps = [];
-try { apps = A('apps') || []; } catch (e) {}
-const picks = [];
-cfg.pinned.forEach((name) => {
-  const a = apps.find((x) => x.label.toLowerCase() === name.toLowerCase());
-  if (a && !picks.includes(a)) picks.push(a);
-});
-apps.forEach((a) => { if (picks.length < 4 && !picks.includes(a)) picks.push(a); });
-picks.slice(0, 4).forEach((a) => {
-  const b = document.createElement('button');
-  b.textContent = a.label;
-  b.onclick = () => A('launch', a.package);
-  dock.appendChild(b);
-});
-const all = document.createElement('button');
-all.id = 'all'; all.textContent = '⋯';
-all.onclick = () => A('openApps');
-dock.appendChild(all);
 
 /* ---------- three.js ---------- */
 const canvas = $('scene');
