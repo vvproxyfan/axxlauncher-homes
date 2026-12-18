@@ -14,9 +14,16 @@ If you are not comfortable with pull requests, use the
 [submission form](https://github.com/vvproxyfan/axxlauncher-homes/issues/new?template=submit-home.yml)
 and paste the HTML there.
 
+## 3D models
+
+Upload GLB/GLTF files to the public
+[axxlauncher-assets](https://github.com/vvproxyfan/axxlauncher-assets) repository.
+Reference the uploaded file through its jsDelivr URL in your home. Models from
+that repository are the only remote assets allowed.
+
 ## What makes a good entry
 
-- A single self-contained HTML file with inline CSS and JavaScript.
+- A single HTML file with inline CSS and JavaScript.
 - Works with the [Axx coded home API](https://vvproxyfan.github.io/axxlauncher-widget-api/).
 - Uses `Axx.watch`, `Axx.apps`, `Axx.launch`, `Axx.openApps`, `Axx.openSettings`,
   and `Axx.lock` where useful.
@@ -27,7 +34,8 @@ and paste the HTML there.
 
 ## What is not allowed
 
-- Network requests, remote fonts, remote images, analytics, or trackers.
+- Network requests, remote fonts, remote images, analytics, or trackers. The
+  only exception is 3D models hosted in `axxlauncher-assets`.
 - Obfuscated code, crypto miners, or anything that runs outside the home screen.
 - Hateful, harmful, or NSFW content.
 - Copies of someone else's work without credit and permission.

@@ -7,6 +7,10 @@ body:
     attributes:
       value: |
         Thanks for sharing. Paste the full HTML below. A maintainer will review it and move it onto the shelf.
+
+        Need a 3D model? Upload it to the public assets repo:
+        https://github.com/vvproxyfan/axxlauncher-assets
+        Then reference its jsDelivr URL in your HTML.
   - type: input
     id: home_title
     attributes:
@@ -41,10 +45,18 @@ body:
     id: code
     attributes:
       label: The HTML file
-      description: Paste the full contents of your index.html. It must be self-contained and make no network requests.
+      description: Paste the full contents of your index.html. It must be self-contained, or load only 3D models hosted in axxlauncher-assets.
       render: html
     validations:
       required: true
+  - type: input
+    id: model_url
+    attributes:
+      label: 3D model link (optional)
+      description: Upload GLB/GLTF files at https://github.com/vvproxyfan/axxlauncher-assets, then paste the jsDelivr URL used by your home.
+      placeholder: https://cdn.jsdelivr.net/gh/vvproxyfan/axxlauncher-assets@main/models/...
+    validations:
+      required: false
   - type: input
     id: preview
     attributes:
@@ -58,9 +70,9 @@ body:
     attributes:
       label: Checklist
       options:
-        - label: This is a single self-contained HTML file.
+        - label: This is a single HTML file.
           required: true
-        - label: It makes no network requests and uses no remote assets.
+        - label: It makes no network requests except optional models hosted in axxlauncher-assets.
           required: true
         - label: It keeps a way to open apps and settings.
           required: true

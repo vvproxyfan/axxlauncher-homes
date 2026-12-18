@@ -18,6 +18,9 @@ paste it into the coded home editor, and make it their own.
 Open the [submission form](https://github.com/vvproxyfan/axxlauncher-homes/issues/new?template=submit-home.yml)
 or read [CONTRIBUTING.md](CONTRIBUTING.md) for the pull-request path.
 
+Need to share a 3D model? Upload it to
+[axxlauncher-assets](https://github.com/vvproxyfan/axxlauncher-assets).
+
 ## Structure
 
 ```text
