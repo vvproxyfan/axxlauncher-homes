@@ -12,6 +12,17 @@
       "featured": true
     },
     {
+      "slug": "skater-skulls",
+      "title": "Skater Skulls Homescreen",
+      "author": "Axx",
+      "description": "A spinning 3D skater skulls character rides across a red-and-black coded home with a minimal clock and app dock.",
+      "tags": ["3D", "Skater", "Dark"],
+      "preview": "homes/skater-skulls/preview.png",
+      "download": "homes/skater-skulls/index.html",
+      "accent": "#E5262B",
+      "featured": false
+    },
+    {
       "slug": "starter",
       "title": "Axx Starter",
       "author": "Axx",
